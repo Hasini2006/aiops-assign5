@@ -2,6 +2,8 @@
 
 **K. Sree Hasini - DA24B041**
 
+**Video Link** - https://drive.google.com/file/d/1kB3tcVA7tJPjGIFhHQVctk6W--ChZkiI/view?usp=sharing
+
 This repo serves a delivery-time (ETA) prediction model in four ways:
 
 | Part | What | Main files |
