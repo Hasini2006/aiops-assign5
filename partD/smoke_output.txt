@@ -1,0 +1,24 @@
+smoke test: http://127.0.0.1:8000/v1/models/eta:predict  expect-version=v1  max-p95-ms=80.0
+
+  [PASS] 1 contract         HTTP 200, predictions = [41.6]
+  [PASS] 2 version          model_version = 'v1', expected 'v1'
+  [PASS] 3 batch-order      batch = [23.6, 170.6, 46.8, 376.9, 93.2], one by one = [23.6, 170.6, 46.8, 376.9, 93.2]
+  [PASS] 4 sanity-distance  distance_km [2, 5, 10, 20, 40, 80, 150] -> [21.0, 28.7, 41.6, 67.4, 119.0, 222.2, 402.7]
+  [PASS] 5 sanity-traffic   traffic_index [0.0, 0.25, 0.5, 0.75, 1.0] -> [28.8, 39.5, 50.2, 60.9, 71.5]
+  [PASS] 6 sanity-stops     n_stops [1, 5, 10, 20, 40] -> [24.3, 41.6, 63.2, 106.5, 193.0]
+  [PASS] 7 invalid-422      distance_km = -5 -> 422; 200 km with 30 stops -> 422
+  [PASS] 8 latency-p95      p50 = 1.1 ms, p95 = 4.8 ms over 50 requests (limit 80.0 ms)
+
+8/8 checks passed -> RELEASE ALLOWED
+smoke test: http://127.0.0.1:8001/v1/models/eta:predict  expect-version=v2  max-p95-ms=80.0
+
+  [PASS] 1 contract         HTTP 200, predictions = [41.1]
+  [PASS] 2 version          model_version = 'v2', expected 'v2'
+  [PASS] 3 batch-order      batch = [27.5, 149.3, 49.4, 354.6, 93.2], one by one = [27.5, 149.3, 49.4, 354.6, 93.2]
+  [PASS] 4 sanity-distance  distance_km [2, 5, 10, 20, 40, 80, 150] -> [26.1, 30.0, 41.1, 68.8, 108.1, 194.8, 354.6]
+  [PASS] 5 sanity-traffic   traffic_index [0.0, 0.25, 0.5, 0.75, 1.0] -> [35.9, 40.1, 42.5, 50.6, 54.3]
+  [PASS] 6 sanity-stops     n_stops [1, 5, 10, 20, 40] -> [28.5, 41.1, 65.4, 108.3, 121.5]
+  [PASS] 7 invalid-422      distance_km = -5 -> 422; 200 km with 30 stops -> 422
+  [PASS] 8 latency-p95      p50 = 5.9 ms, p95 = 15.3 ms over 50 requests (limit 80.0 ms)
+
+8/8 checks passed -> RELEASE ALLOWED

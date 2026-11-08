@@ -1,0 +1,74 @@
+=== promotion_gate(default thresholds) ===
+{
+  "criteria": {
+    "mae_gain": true,
+    "latency": true,
+    "rush_slice": true,
+    "rain_slice": true
+  },
+  "promote": true,
+  "values": {
+    "rel_gain": 0.4893,
+    "min_rel_gain": 0.03,
+    "cand_p95_ms": 0.728,
+    "max_p95_ms": 10.0,
+    "rush_change": -0.564,
+    "rain_change": -0.4593,
+    "max_slice_regression": 0.05
+  },
+  "metrics": {
+    "prod": {
+      "mae": 11.955,
+      "mae_rush": 19.68,
+      "mae_rain": 11.623,
+      "p95_ms": 0.762
+    },
+    "candidate": {
+      "mae": 6.105,
+      "mae_rush": 8.58,
+      "mae_rain": 6.285,
+      "p95_ms": 0.728
+    }
+  },
+  "thresholds": "defaults"
+}
+DECISION: PROMOTE
+
+=== promotion_gate(min_rel_gain=0.6) ===
+{
+  "criteria": {
+    "mae_gain": false,
+    "latency": true,
+    "rush_slice": true,
+    "rain_slice": true
+  },
+  "promote": false,
+  "values": {
+    "rel_gain": 0.4893,
+    "min_rel_gain": 0.6,
+    "cand_p95_ms": 0.676,
+    "max_p95_ms": 10.0,
+    "rush_change": -0.564,
+    "rain_change": -0.4593,
+    "max_slice_regression": 0.05
+  },
+  "metrics": {
+    "prod": {
+      "mae": 11.955,
+      "mae_rush": 19.68,
+      "mae_rain": 11.623,
+      "p95_ms": 0.722
+    },
+    "candidate": {
+      "mae": 6.105,
+      "mae_rush": 8.58,
+      "mae_rain": 6.285,
+      "p95_ms": 0.676
+    }
+  },
+  "thresholds": {
+    "min_rel_gain": 0.6
+  }
+}
+DECISION: DO NOT PROMOTE
+

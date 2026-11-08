@@ -1,0 +1,52 @@
+ray cluster: CPU = 2.0
+candidate autoscaling_config: {'min_replicas': 1, 'initial_replicas': 1, 'max_replicas': 3, 'target_ongoing_requests': 2, 'upscale_delay_s': 5, 'downscale_delay_s': 60, 'metrics_interval_s': 2, 'look_back_period_s': 10}
+
+==============================================================================
+(a) weight = 0.2: share of 1000 distinct customers routed to the candidate
+==============================================================================
+  deployed app 'eta' with weight=0.2 in 2.1s
+  deployment EtaProd       status=DeploymentStatus.HEALTHY replicas={'RUNNING': 2}
+  deployment EtaCandidate  status=DeploymentStatus.HEALTHY replicas={'RUNNING': 1}
+  deployment Router        status=DeploymentStatus.HEALTHY replicas={'RUNNING': 1}
+  CPUs reserved by the app: 1.00 of 2
+  candidate share = 0.208  (208 of 1000 customers)
+  replicas that answered: {'v1-pid47111': 411, 'v1-pid47112': 381, 'v2-pid47167': 208}
+  PASS (a)
+
+==============================================================================
+(b) 200 customers each get the same arm on a second call
+==============================================================================
+  arms in the sample: {'v1': 167, 'v2': 33}
+  examples: cust-00000 -> v1/v1, cust-00001 -> v1/v1, cust-00002 -> v1/v1, cust-00003 -> v1/v1
+  changed on the second call: 0 of 200
+  PASS (b)
+
+==============================================================================
+(c) the same arms after REDEPLOYING the identical app
+==============================================================================
+  serve.delete() done -> all replicas removed
+  deployed app 'eta' with weight=0.2 in 2.2s
+  old replicas: ['v1-pid47111', 'v1-pid47112', 'v2-pid47167']
+  new replicas: ['v1-pid47330', 'v1-pid47331', 'v2-pid47389']
+  changed after redeploy: 0 of 200
+  PASS (c)
+
+==============================================================================
+(d) raise weight 0.2 -> 0.5: nobody on the candidate moves back to prod
+==============================================================================
+  deployed app 'eta' with weight=0.5 in 4.0s
+  candidate share is now 0.520
+  customers on the candidate at 0.2: 208; moved back to prod: 0; newly added to the candidate: 312
+  PASS (d)
+
+==============================================================================
+(e) X-Beta: 1 forces the candidate for 50 requests
+==============================================================================
+  50 prod customers WITH the header   : {'v2': 50}
+  5 of them again WITHOUT the header  : {'v1': 5}
+  PASS (e)
+
+==============================================================================
+ALL 5 CHECKS PASSED
+==============================================================================
+[33m(raylet)[0m Task ServeController.graceful_shutdown failed. There are infinite retries remaining, so the task will be retried. Error: The actor is dead because it was killed by `ray.kill`.

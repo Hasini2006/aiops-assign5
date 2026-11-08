@@ -1,0 +1,23 @@
+shadow comparison on 200 identical single-row requests from data/eta_fresh.csv
+  prod      : http://127.0.0.1:5101/invocations  -> model_version ['v1']
+  candidate : http://127.0.0.1:5102/invocations  -> model_version ['v2']
+
+(i)   mean |prod - candidate|          = 9.48 min  (median 7.10, max 51.70)
+(ii)  requests differing by > 10 min  = 35.0 %  (70/200)
+(iii) prod      latency p50 / p95 / p99 = 2.64 / 5.04 / 6.01 ms
+      candidate latency p50 / p95 / p99 = 2.57 / 4.97 / 5.89 ms
+
+context (the true ETA is known for this replayed data):
+      MAE prod = 11.42 min, MAE candidate = 6.11 min
+
+largest disagreements (row, prod, candidate, truth):
+      row 124: prod  209.8  cand  261.5  truth  277.0
+      row 178: prod  266.7  cand  224.4  truth  227.3
+      row  95: prod  143.3  cand  180.4  truth  194.9
+      row  36: prod  214.4  cand  179.8  truth  176.1
+      row 142: prod  178.0  cand  212.4  truth  229.8
+
+Alias experiment (5101 was started with models:/eta-model@prod):
+  before move: prod -> 1 | 5101 answers {'eta_minutes': 47.2, 'model_version': 'v1'}
+  after  move: prod -> 2 | 5101 answers {'eta_minutes': 47.2, 'model_version': 'v1'}
+  alias restored: prod -> 1
