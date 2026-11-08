@@ -4,6 +4,8 @@
 
 **Video Link** - https://drive.google.com/file/d/1kB3tcVA7tJPjGIFhHQVctk6W--ChZkiI/view?usp=sharing
 
+## I have put the folder link(all assignment recordings) in the gform, please find the assignment 5 video in it.
+
 This repo serves a delivery-time (ETA) prediction model in four ways:
 
 | Part | What | Main files |
